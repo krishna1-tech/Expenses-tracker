@@ -1,0 +1,35 @@
+# AI-Based Personal Finance & Expense Tracker
+> Python (Flask) + SQLite · Rule-based Categorization · Anomaly Flagging
+
+## Project Structure
+```
+expense-app/
+├── app.py           # Flask routes (main entry point)
+├── categorizer.py   # Python core logic: auto-categorization + anomaly detection
+├── database.py      # SQL layer (SQLite via Python sqlite3)
+├── requirements.txt
+├── templates/
+│   └── index.html   # Jinja2 UI template
+└── static/
+    └── style.css    # Styling
+```
+
+## How to Run
+
+```bash
+# 1. Install Flask
+pip install -r requirements.txt
+
+# 2. Run the app
+python app.py
+
+# 3. Open browser
+http://127.0.0.1:5000
+```
+
+## Features
+- **Log expenses** with description, amount, date, and category
+- **Auto-categorization** — Python reads the description and assigns category using rule-based keyword matching
+- **Anomaly flagging** — entries 1.8x above average for their category are flagged ⚠
+- **SQLite storage** — all data saved persistently in `expenses.db`
+- **Summary views** — donut chart by category, progress bars by month, flagged count
